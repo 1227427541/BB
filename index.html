@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blessed Beautiez | Custom Safety Keychains</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Bebas+Neue&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0d0d;
+  --bg2: #141414;
+  --bg3: #1a1a1a;
+  --card: #1e1e1e;
+  --border: #2a2a2a;
+  --grad: linear-gradient(135deg, #7ec8e3 0%, #a78bfa 30%, #f9a8d4 60%, #fbbf24 100%);
+  --grad2: linear-gradient(90deg, #7ec8e3, #a78bfa, #f9a8d4);
+  --pink: #f9a8d4;
+  --purple: #a78bfa;
+  --blue: #7ec8e3;
+  --gold: #fbbf24;
+  --text: #f5f5f5;
+  --muted: #888;
+  --glitter: rgba(255,255,255,0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* SPARKLE CURSOR */
+.sparkle-cursor {
+  position: fixed;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f9a8d4, #a78bfa);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  transition: transform 0.1s;
+  filter: blur(2px);
+}
+
+/* ANIMATED BG */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(126,200,227,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(167,139,250,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(249,168,212,0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* GLITTER OVERLAY */
+.glitter-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.glitter-particle {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(13,13,13,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(249,168,212,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+}
+
+.nav-logo {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  background: var(--grad2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 15px rgba(249,168,212,0.5));
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+.nav-links a:hover {
+  background: var(--grad2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.cart-btn {
+  background: linear-gradient(135deg, #a78bfa, #f9a8d4);
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  padding: 8px 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.cart-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(167,139,250,0.5);
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px; right: -6px;
+  background: var(--gold);
+  color: #000;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px 40px;
+  overflow: hidden;
+}
+
+.hero-bg-text {
+  position: absolute;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 25vw;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0.04;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(249,168,212,0.1);
+  border: 1px solid rgba(249,168,212,0.3);
+  border-radius: 50px;
+  padding: 6px 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: var(--pink);
+  margin-bottom: 20px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  line-height: 1;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 40px rgba(249,168,212,0.3));
+  animation: fadeUp 0.8s ease 0.1s both;
+  margin-bottom: 8px;
+}
+
+.hero-tagline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1rem, 3vw, 2rem);
+  letter-spacing: 6px;
+  color: var(--purple);
+  margin-bottom: 24px;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+
+.hero-desc {
+  max-width: 500px;
+  margin: 0 auto 40px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+
+.btn-primary {
+  background: var(--grad);
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  padding: 14px 36px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 15px 40px rgba(167,139,250,0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid rgba(249,168,212,0.4);
+  border-radius: 50px;
+  color: var(--pink);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  padding: 14px 36px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-outline:hover {
+  background: rgba(249,168,212,0.1);
+  transform: translateY(-3px);
+}
+
+/* FLOATING STARS */
+.floating-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  color: var(--pink);
+  animation: float var(--d, 6s) ease-in-out infinite var(--dl, 0s);
+  font-size: var(--s, 20px);
+  opacity: 0.6;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+/* TRUST STRIP */
+.trust-strip {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  padding: 16px 0;
+  background: var(--bg2);
+}
+
+.trust-scroll {
+  display: flex;
+  gap: 60px;
+  animation: scroll 20s linear infinite;
+  white-space: nowrap;
+  width: max-content;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.trust-item span { color: var(--pink); }
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* SECTION HEADERS */
+section { position: relative; z-index: 2; padding: 80px 40px; }
+
+.section-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  color: var(--purple);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 5vw, 4rem);
+  background: var(--grad2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 500px;
+  line-height: 1.8;
+}
+
+/* PRODUCTS */
+#shop { background: var(--bg2); }
+
+.products-header { text-align: center; margin-bottom: 50px; }
+.products-header .section-sub { margin: 0 auto; }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: pointer;
+  position: relative;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grad);
+  opacity: 0;
+  transition: opacity 0.4s;
+  z-index: 0;
+  border-radius: 20px;
+}
+
+.product-card:hover::before { opacity: 0.06; }
+.product-card:hover { 
+  transform: translateY(-8px);
+  border-color: rgba(249,168,212,0.3);
+  box-shadow: 0 20px 60px rgba(167,139,250,0.2);
+}
+
+.product-img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #1e1e2e, #2a1a2e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-img-canvas {
+  width: 100%;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  background: linear-gradient(135deg, #1e1e2e, #2a1a2e);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Render actual product photos as CSS backgrounds */
+.product-img-canvas::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--grad);
+  opacity: 0.08;
+}
+
+.badge-new {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--grad);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 50px;
+  z-index: 2;
+}
+
+.product-info {
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.product-name {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.product-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.product-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  background: var(--grad2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.add-btn {
+  background: linear-gradient(135deg, #a78bfa, #f9a8d4);
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.add-btn:hover { transform: scale(1.05); box-shadow: 0 5px 20px rgba(167,139,250,0.4); }
+
+.color-dots {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.color-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.color-dot:hover { transform: scale(1.3); }
+
+/* ===== KEYCHAIN BUILDER ===== */
+#builder {
+  background: var(--bg);
+  padding: 80px 20px;
+}
+
+.builder-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .builder-container { grid-template-columns: 1fr; }
+}
+
+.builder-header { grid-column: 1 / -1; text-align: center; }
+
+/* 3D KEYCHAIN VIEWER */
+.viewer-wrap {
+  position: sticky;
+  top: 100px;
+}
+
+.viewer {
+  background: radial-gradient(ellipse at center, #1e1e2e 0%, #0d0d0d 70%);
+  border: 1px solid rgba(249,168,212,0.15);
+  border-radius: 24px;
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 80%, rgba(167,139,250,0.1), transparent 70%);
+}
+
+/* The "ground" reflection */
+.viewer::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to top, rgba(167,139,250,0.05), transparent);
+}
+
+.keychain-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotate3d 8s linear infinite;
+  cursor: grab;
+}
+
+.keychain-3d:active { cursor: grabbing; animation-play-state: paused; }
+
+@keyframes rotate3d {
+  0% { transform: rotateY(0deg) rotateX(5deg); }
+  100% { transform: rotateY(360deg) rotateX(5deg); }
+}
+
+/* SVG keychain assembly */
+.keychain-svg-container {
+  width: 300px;
+  height: 380px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewer-label {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  z-index: 2;
+  background: rgba(13,13,13,0.7);
+  padding: 4px 12px;
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+}
+
+.viewer-controls {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 2;
+}
+
+.viewer-btn {
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.viewer-btn:hover { background: rgba(167,139,250,0.2); }
+
+.price-display {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price-label { color: var(--muted); font-size: 0.8rem; }
+
+.price-total {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  background: var(--grad2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* BUILDER FORM */
+.builder-form { display: flex; flex-direction: column; gap: 28px; }
+
+.build-step {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  transition: border-color 0.3s;
+}
+
+.build-step.active {
+  border-color: rgba(167,139,250,0.4);
+  box-shadow: 0 0 30px rgba(167,139,250,0.08);
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.step-num {
+  width: 32px; height: 32px;
+  background: var(--grad);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.step-title {
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.step-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* OPTION PILLS */
+.option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option-pill {
+  background: var(--bg3);
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.option-pill:hover { border-color: rgba(167,139,250,0.4); color: var(--text); }
+.option-pill.selected {
+  background: linear-gradient(135deg, rgba(167,139,250,0.2), rgba(249,168,212,0.15));
+  border-color: rgba(167,139,250,0.6);
+  color: var(--text);
+}
+
+/* COLOR SWATCHES */
+.swatch-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.color-swatch {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2.5px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.color-swatch:hover { transform: scale(1.2); }
+.color-swatch.selected {
+  border-color: #fff;
+  box-shadow: 0 0 12px rgba(255,255,255,0.4);
+  transform: scale(1.15);
+}
+
+.color-swatch::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: rgba(255,255,255,0.9);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.color-swatch.selected::after { opacity: 1; }
+
+/* Glitter colors */
+.glitter-swatch {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.glitter-swatch:hover { transform: scale(1.1); }
+.glitter-swatch.selected { border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,0.4); }
+
+/* TEXT INPUT */
+.letter-input {
+  background: var(--bg3);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  width: 100%;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.letter-input:focus { border-color: rgba(167,139,250,0.5); }
+
+.letter-preview {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.letter-tag {
+  background: linear-gradient(135deg, rgba(167,139,250,0.3), rgba(249,168,212,0.2));
+  border: 1px solid rgba(167,139,250,0.4);
+  border-radius: 8px;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ADD TO CART BIG */
+.builder-cta {
+  background: var(--grad);
+  border: none;
+  border-radius: 16px;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+}
+
+.builder-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(167,139,250,0.4);
+}
+
+/* INCLUDES LIST */
+.includes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.include-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding: 8px;
+  background: var(--bg3);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.include-item.checked {
+  border-color: rgba(249,168,212,0.3);
+  color: var(--text);
+}
+
+.include-check {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.include-item.checked .include-check {
+  background: var(--grad);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* TESTIMONIALS */
+#testimonials { background: var(--bg2); }
+
+.testimonials-header { text-align: center; margin-bottom: 50px; }
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  transition: all 0.3s;
+}
+
+.testimonial-card:hover {
+  border-color: rgba(249,168,212,0.2);
+  transform: translateY(-4px);
+}
+
+.stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 12px; letter-spacing: 2px; }
+
+.testimonial-text {
+  font-style: italic;
+  color: #aaa;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.author-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--grad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+.author-name { font-weight: 700; font-size: 0.85rem; }
+.author-title { font-size: 0.72rem; color: var(--muted); }
+
+/* FOOTER */
+footer {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 60px 40px 40px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 50px;
+}
+
+@media (max-width: 768px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 30px; }
+  nav { padding: 12px 20px; }
+  .nav-links { display: none; }
+  section { padding: 60px 20px; }
+  .builder-container { gap: 30px; }
+}
+
+.footer-brand-name {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  background: var(--grad2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+
+.footer-brand-desc {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.social-links { display: flex; gap: 12px; }
+
+.social-link {
+  width: 36px; height: 36px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.social-link:hover {
+  border-color: rgba(249,168,212,0.3);
+  color: var(--pink);
+  transform: translateY(-2px);
+}
+
+.footer-col h4 {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  color: #666;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--pink); }
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-copyright {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.footer-heart { color: var(--pink); }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(135deg, rgba(167,139,250,0.95), rgba(249,168,212,0.95));
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  z-index: 1000;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(167,139,250,0.4);
+}
+
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* CART SIDEBAR */
+.cart-sidebar {
+  position: fixed;
+  top: 0; right: -420px;
+  width: 400px;
+  height: 100vh;
+  background: var(--bg2);
+  border-left: 1px solid var(--border);
+  z-index: 200;
+  padding: 80px 30px 30px;
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+}
+
+.cart-sidebar.open { right: 0; }
+
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 150;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.cart-overlay.show { opacity: 1; pointer-events: all; }
+
+.cart-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  background: var(--grad2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 24px;
+}
+
+.cart-close {
+  position: absolute;
+  top: 24px; right: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  width: 36px; height: 36px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.cart-item-icon {
+  width: 50px; height: 50px;
+  border-radius: 10px;
+  background: var(--grad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.cart-item-name { font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; }
+.cart-item-desc { font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+.cart-item-price { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--pink); margin-top: 4px; }
+
+.cart-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 60px 0;
+  font-size: 0.9rem;
+}
+
+.cart-empty-icon { font-size: 3rem; margin-bottom: 12px; display: block; }
+
+.cart-total-row {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.cart-total-label { color: var(--muted); font-size: 0.85rem; }
+.cart-total-amount { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; background: var(--grad2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+.checkout-btn {
+  width: 100%;
+  background: var(--grad);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.checkout-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(167,139,250,0.4); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animated gradient text pulse */
+@keyframes gradPulse {
+  0%, 100% { filter: drop-shadow(0 0 20px rgba(249,168,212,0.2)); }
+  50% { filter: drop-shadow(0 0 40px rgba(249,168,212,0.5)); }
+}
+
+.hero h1 { animation: fadeUp 0.8s ease 0.1s both, gradPulse 4s ease-in-out infinite; }
+
+/* Safety grid */
+.safety-section { background: var(--bg); }
+.safety-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 50px auto 0;
+}
+
+@media (max-width: 768px) {
+  .safety-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.safety-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px 24px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.safety-card:hover {
+  border-color: rgba(167,139,250,0.3);
+  transform: translateY(-4px);
+}
+
+.safety-icon { font-size: 2.5rem; margin-bottom: 14px; display: block; }
+.safety-name { font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+.safety-desc { color: var(--muted); font-size: 0.78rem; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<!-- SPARKLE CURSOR -->
+<div class="sparkle-cursor" id="cursor"></div>
+
+<!-- GLITTER OVERLAY -->
+<div class="glitter-overlay" id="glitterOverlay"></div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-sidebar" id="cartSidebar">
+  <button class="cart-close" onclick="closeCart()">✕</button>
+  <div class="cart-title">Your Cart ✨</div>
+  <div id="cartItems">
+    <div class="cart-empty">
+      <span class="cart-empty-icon">🛒</span>
+      <p>Your cart is empty!</p>
+      <p style="margin-top:8px;font-size:0.8rem;">Build your custom keychain to get started.</p>
+    </div>
+  </div>
+  <div id="cartFooter" style="display:none;">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cartTotalAmt">$0</span>
+    </div>
+    <button class="checkout-btn">Proceed to Checkout ✨</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Blessed Beautiez</div>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#builder">Build Yours</a></li>
+    <li><a href="#safety">What's Inside</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="floating-stars">
+    <span class="star" style="left:5%;top:20%;--d:5s;--dl:0s;--s:18px;">✦</span>
+    <span class="star" style="left:92%;top:15%;--d:7s;--dl:1s;--s:12px;">✧</span>
+    <span class="star" style="left:10%;top:70%;--d:6s;--dl:0.5s;--s:22px;">✦</span>
+    <span class="star" style="left:88%;top:65%;--d:8s;--dl:2s;--s:16px;">✦</span>
+    <span class="star" style="left:50%;top:8%;--d:5.5s;--dl:1.5s;--s:14px;">✧</span>
+    <span class="star" style="left:75%;top:40%;--d:7.5s;--dl:0.8s;--s:10px;" style="color:var(--blue);">✦</span>
+    <span class="star" style="left:20%;top:50%;--d:6.5s;--dl:2.5s;--s:18px;color:var(--purple);">✧</span>
+  </div>
+  <div class="hero-bg-text">BB</div>
+  <div class="hero-content">
+    <div class="hero-badge">✨ Custom Safety Keychains ✨</div>
+    <h1>Blessed Beautiez</h1>
+    <div class="hero-tagline">Stay Safe. Stay Glam. Stay Blessed.</div>
+    <p class="hero-desc">
+      Custom safety keychains built just for you — from pepper spray & personal alarms to fluffy pom-poms & resin charms. Because protection should be as beautiful as you are.
+    </p>
+    <div class="hero-ctas">
+      <a href="#builder" class="btn-primary">✨ Build My Keychain</a>
+      <a href="#shop" class="btn-outline">Browse Collection</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-scroll" id="trustScroll">
+    <div class="trust-item">✦ <span>Free Shipping</span> over $50</div>
+    <div class="trust-item">✦ <span>100% Custom</span> Built to Order</div>
+    <div class="trust-item">✦ <span>Real Safety Tools</span> Inside Every Kit</div>
+    <div class="trust-item">✦ <span>Blessed &amp; Bedazzled</span> Since 2022</div>
+    <div class="trust-item">✦ <span>500+ Beautiez</span> Protected</div>
+    <div class="trust-item">✦ <span>Handcrafted</span> With Love</div>
+    <!-- duplicate for infinite scroll -->
+    <div class="trust-item">✦ <span>Free Shipping</span> over $50</div>
+    <div class="trust-item">✦ <span>100% Custom</span> Built to Order</div>
+    <div class="trust-item">✦ <span>Real Safety Tools</span> Inside Every Kit</div>
+    <div class="trust-item">✦ <span>Blessed &amp; Bedazzled</span> Since 2022</div>
+    <div class="trust-item">✦ <span>500+ Beautiez</span> Protected</div>
+    <div class="trust-item">✦ <span>Handcrafted</span> With Love</div>
+  </div>
+</div>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="products-header">
+    <div class="section-label">Curated Collections</div>
+    <div class="section-title">Ready-Made Sets 💖</div>
+    <p class="section-sub">Grab one of our pre-styled sets or scroll down to fully customize your own!</p>
+  </div>
+  <div class="product-grid">
+
+    <div class="product-card" onclick="quickAdd('The Pink Princess Set','$54.99',54.99,'💗')">
+      <div class="product-img-canvas" style="background: linear-gradient(135deg,#2a1020,#1e0e1a);">
+        <div style="font-size:4rem;z-index:1;position:relative;">💗</div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(249,168,212,0.25) 0%, transparent 70%);"></div>
+      </div>
+      <span class="badge-new">BESTSELLER</span>
+      <div class="product-info">
+        <div class="color-dots">
+          <div class="color-dot" style="background:#f9a8d4;" title="Hot Pink"></div>
+          <div class="color-dot" style="background:#fce7f3;" title="Baby Pink"></div>
+          <div class="color-dot" style="background:#db2777;" title="Magenta"></div>
+        </div>
+        <div class="product-name">The Pink Princess Set 👑</div>
+        <div class="product-desc">Hot pink pom-pom · Pink pepper spray · Rhinestone alarm · Lip gloss holder · Kubotan</div>
+        <div class="product-footer">
+          <div class="product-price">$54.99</div>
+          <button class="add-btn" onclick="event.stopPropagation();quickAdd('The Pink Princess Set','$54.99',54.99,'💗')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="quickAdd('Red Hot Kisses Set','$49.99',49.99,'💋')">
+      <div class="product-img-canvas" style="background: linear-gradient(135deg,#1a0808,#2a0a0a);">
+        <div style="font-size:4rem;z-index:1;position:relative;">💋</div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(220,38,38,0.25) 0%, transparent 70%);"></div>
+      </div>
+      <div class="product-info">
+        <div class="color-dots">
+          <div class="color-dot" style="background:#ef4444;" title="Red"></div>
+          <div class="color-dot" style="background:#b91c1c;" title="Dark Red"></div>
+          <div class="color-dot" style="background:#fca5a5;" title="Coral"></div>
+        </div>
+        <div class="product-name">Red Hot Kisses Set 💋</div>
+        <div class="product-desc">Lip-print lanyard · Red pom-pom · Red pepper spray · Personal alarm · Kubotan</div>
+        <div class="product-footer">
+          <div class="product-price">$49.99</div>
+          <button class="add-btn" onclick="event.stopPropagation();quickAdd('Red Hot Kisses Set','$49.99',49.99,'💋')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="quickAdd('Sunshine Slay Set','$49.99',49.99,'☀️')">
+      <div class="product-img-canvas" style="background: linear-gradient(135deg,#1a1600,#1a1a00);">
+        <div style="font-size:4rem;z-index:1;position:relative;">☀️</div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(251,191,36,0.25) 0%, transparent 70%);"></div>
+      </div>
+      <div class="product-info">
+        <div class="color-dots">
+          <div class="color-dot" style="background:#fbbf24;" title="Yellow"></div>
+          <div class="color-dot" style="background:#84cc16;" title="Green"></div>
+          <div class="color-dot" style="background:#f59e0b;" title="Gold"></div>
+        </div>
+        <div class="product-name">Sunshine Slay Set ☀️</div>
+        <div class="product-desc">Yellow Off-White strap · Green pom-pom · Yellow pepper spray · Mini sneaker charm</div>
+        <div class="product-footer">
+          <div class="product-price">$49.99</div>
+          <button class="add-btn" onclick="event.stopPropagation();quickAdd('Sunshine Slay Set','$49.99',49.99,'☀️')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="quickAdd('Floral Femme Set','$52.99',52.99,'🌸')">
+      <div class="product-img-canvas" style="background: linear-gradient(135deg,#1a0d14,#1e1020);">
+        <div style="font-size:4rem;z-index:1;position:relative;">🌸</div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(236,72,153,0.2) 0%, transparent 70%);"></div>
+      </div>
+      <span class="badge-new">NEW</span>
+      <div class="product-info">
+        <div class="color-dots">
+          <div class="color-dot" style="background:#fbcfe8;" title="Blush"></div>
+          <div class="color-dot" style="background:#86efac;" title="Sage"></div>
+          <div class="color-dot" style="background:#fff;" title="White"></div>
+        </div>
+        <div class="product-name">Floral Femme Set 🌸</div>
+        <div class="product-desc">Rose-print lanyard + lip gloss holder · Blush pom-pom · Pink pepper spray · Personal alarm</div>
+        <div class="product-footer">
+          <div class="product-price">$52.99</div>
+          <button class="add-btn" onclick="event.stopPropagation();quickAdd('Floral Femme Set','$52.99',52.99,'🌸')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="quickAdd('Camo Queen Set','$47.99',47.99,'🫡')">
+      <div class="product-img-canvas" style="background: linear-gradient(135deg,#0a140a,#0d1a0d);">
+        <div style="font-size:4rem;z-index:1;position:relative;">🫡</div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(74,222,128,0.15) 0%, transparent 70%);"></div>
+      </div>
+      <div class="product-info">
+        <div class="color-dots">
+          <div class="color-dot" style="background:#4d7c0f;" title="Army Green"></div>
+          <div class="color-dot" style="background:#713f12;" title="Brown"></div>
+          <div class="color-dot" style="background:#374151;" title="Gunmetal"></div>
+        </div>
+        <div class="product-name">Camo Queen Set 🫡</div>
+        <div class="product-desc">Camo lanyard + lip gloss holder · Tan pom-pom · Black pepper spray · Personal alarm</div>
+        <div class="product-footer">
+          <div class="product-price">$47.99</div>
+          <button class="add-btn" onclick="event.stopPropagation();quickAdd('Camo Queen Set','$47.99',47.99,'🫡')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="quickAdd('Rainbow Angel Set','$59.99',59.99,'🌈')">
+      <div class="product-img-canvas" style="background: linear-gradient(135deg,#0d0520,#150a25);">
+        <div style="font-size:4rem;z-index:1;position:relative;">🌈</div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(167,139,250,0.2) 0%, transparent 70%);"></div>
+      </div>
+      <span class="badge-new">FAN FAV</span>
+      <div class="product-info">
+        <div class="color-dots">
+          <div class="color-dot" style="background:linear-gradient(135deg,#7ec8e3,#a78bfa,#f9a8d4);" title="Holographic"></div>
+        </div>
+        <div class="product-name">Rainbow Angel Set 🌈</div>
+        <div class="product-desc">Holographic lanyard · Iridescent pom-pom · Purple pepper spray · Custom resin letter</div>
+        <div class="product-footer">
+          <div class="product-price">$59.99</div>
+          <button class="add-btn" onclick="event.stopPropagation();quickAdd('Rainbow Angel Set','$59.99',59.99,'🌈')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section id="safety" class="safety-section">
+  <div style="text-align:center;">
+    <div class="section-label">Safety First, Cuteness Always</div>
+    <div class="section-title">What's Inside 🛡️</div>
+    <p class="section-sub" style="margin:0 auto;">Every keychain is loaded with real protection tools — not just accessories.</p>
+  </div>
+  <div class="safety-grid">
+    <div class="safety-card">
+      <span class="safety-icon">🌶️</span>
+      <div class="safety-name">Pepper Spray</div>
+      <div class="safety-desc">Real OC pepper spray, multiple color options available</div>
+    </div>
+    <div class="safety-card">
+      <span class="safety-icon">📢</span>
+      <div class="safety-name">Personal Alarm</div>
+      <div class="safety-desc">130dB alarm with pull-pin activation</div>
+    </div>
+    <div class="safety-card">
+      <span class="safety-icon">🔑</span>
+      <div class="safety-name">Kubotan</div>
+      <div class="safety-desc">Self-defense stick in multiple metallic colors</div>
+    </div>
+    <div class="safety-card">
+      <span class="safety-icon">💅</span>
+      <div class="safety-name">Lip Gloss Holder</div>
+      <div class="safety-desc">Custom printed holder in your chosen pattern</div>
+    </div>
+    <div class="safety-card">
+      <span class="safety-icon">🧴</span>
+      <div class="safety-name">Hand Sanitizer</div>
+      <div class="safety-desc">Mini hand sanitizer bottle included</div>
+    </div>
+    <div class="safety-card">
+      <span class="safety-icon">✨</span>
+      <div class="safety-name">Fluffy Pom-Pom</div>
+      <div class="safety-desc">Luxe faux fur pom-pom in your color</div>
+    </div>
+    <div class="safety-card">
+      <span class="safety-icon">🔤</span>
+      <div class="safety-name">Resin Letter</div>
+      <div class="safety-desc">Custom initial in glitter-filled resin</div>
+    </div>
+    <div class="safety-card">
+      <span class="safety-icon">🎀</span>
+      <div class="safety-name">Custom Lanyard</div>
+      <div class="safety-desc">Wrist strap in your pattern & color of choice</div>
+    </div>
+  </div>
+</section>
+
+<!-- KEYCHAIN BUILDER -->
+<section id="builder">
+  <div class="builder-container">
+    <div class="builder-header">
+      <div class="section-label">✨ Build Your Perfect Keychain</div>
+      <div class="section-title">Customize Yours</div>
+      <p class="section-sub" style="margin:0 auto;">Every choice updates your live preview. Make it totally you!</p>
+    </div>
+
+    <!-- 3D VIEWER -->
+    <div class="viewer-wrap">
+      <div class="viewer" id="keychainViewer">
+        <div class="viewer-controls">
+          <button class="viewer-btn" title="Pause rotation" onclick="toggleRotation()">⏸</button>
+          <button class="viewer-btn" title="Reset view">↺</button>
+        </div>
+        <!-- The live SVG keychain -->
+        <div class="keychain-3d" id="keychain3d">
+          <svg id="keychainSVG" width="280" height="380" viewBox="0 0 280 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="chromGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#e8e8e8"/>
+                <stop offset="50%" style="stop-color:#ffffff"/>
+                <stop offset="100%" style="stop-color:#b0b0b0"/>
+              </linearGradient>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#fbbf24"/>
+                <stop offset="50%" style="stop-color:#fde68a"/>
+                <stop offset="100%" style="stop-color:#d97706"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="softShadow">
+                <feDropShadow dx="2" dy="4" stdDeviation="4" flood-opacity="0.4"/>
+              </filter>
+              <!-- Glitter pattern -->
+              <pattern id="glitterPat" patternUnits="userSpaceOnUse" width="8" height="8">
+                <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.6)"/>
+                <circle cx="6" cy="6" r="0.8" fill="rgba(255,255,255,0.4)"/>
+                <circle cx="4" cy="1" r="0.5" fill="rgba(255,255,255,0.8)"/>
+              </pattern>
+            </defs>
+
+            <!-- LANYARD strap at top -->
+            <g id="svgLanyard">
+              <rect x="118" y="0" width="44" height="80" rx="8" fill="#f9a8d4" opacity="0.9" filter="url(#softShadow)"/>
+              <rect x="124" y="0" width="32" height="80" rx="6" fill="rgba(255,255,255,0.15)"/>
+              <!-- Pattern on lanyard -->
+              <text x="140" y="25" font-size="10" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="sans-serif">❋</text>
+              <text x="140" y="45" font-size="10" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="sans-serif">❋</text>
+              <text x="140" y="65" font-size="10" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="sans-serif">❋</text>
+            </g>
+
+            <!-- CLASP connector -->
+            <rect x="127" y="75" width="26" height="16" rx="4" fill="url(#goldGrad)"/>
+            <rect x="130" y="78" width="20" height="10" rx="2" fill="rgba(255,255,255,0.3)"/>
+
+            <!-- RING (main) -->
+            <ellipse cx="140" cy="105" rx="22" ry="22" fill="none" stroke="url(#goldGrad)" stroke-width="5" filter="url(#glow)"/>
+            <ellipse cx="140" cy="105" rx="22" ry="22" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+
+            <!-- POM-POM -->
+            <g id="svgPomPom" transform="translate(36, 130)">
+              <circle cx="35" cy="35" r="30" fill="#f9a8d4" filter="url(#softShadow)"/>
+              <circle cx="25" cy="25" r="18" fill="rgba(255,255,255,0.15)"/>
+              <circle cx="40" cy="42" r="12" fill="rgba(255,255,255,0.1)"/>
+              <circle cx="22" cy="40" r="8" fill="rgba(255,255,255,0.12)"/>
+              <!-- Fuzz texture -->
+              <circle cx="30" cy="20" r="6" fill="#fbbf24" opacity="0.3"/>
+              <circle cx="50" cy="30" r="5" fill="rgba(255,255,255,0.2)"/>
+              <!-- String -->
+              <line x1="35" y1="5" x2="35" y2="-25" stroke="url(#chromGrad)" stroke-width="2"/>
+              <circle cx="35" cy="-28" r="4" fill="url(#goldGrad)"/>
+            </g>
+
+            <!-- PEPPER SPRAY -->
+            <g id="svgPepperSpray" transform="translate(172, 110)">
+              <!-- Body -->
+              <rect x="0" y="0" width="28" height="80" rx="8" fill="#f9a8d4" filter="url(#softShadow)"/>
+              <rect x="3" y="0" width="16" height="80" rx="6" fill="rgba(255,255,255,0.2)"/>
+              <!-- Cap -->
+              <rect x="0" y="0" width="28" height="20" rx="8" fill="#e879a8"/>
+              <!-- Label -->
+              <rect x="3" y="28" width="22" height="30" rx="3" fill="rgba(255,255,255,0.15)"/>
+              <text x="14" y="40" font-size="5" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="bold">MACE</text>
+              <text x="14" y="50" font-size="4" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-family="sans-serif">Pepper</text>
+              <!-- Nozzle -->
+              <rect x="9" y="-8" width="10" height="12" rx="3" fill="#d1d5db"/>
+              <!-- String -->
+              <line x1="14" y1="80" x2="14" y2="108" stroke="url(#chromGrad)" stroke-width="2"/>
+              <circle cx="14" cy="110" r="4" fill="url(#goldGrad)"/>
+            </g>
+
+            <!-- KUBOTAN (self-defense stick) -->
+            <g id="svgKubotan" transform="translate(85, 170) rotate(-30)">
+              <rect x="0" y="0" width="14" height="70" rx="4" fill="#a78bfa" filter="url(#softShadow)"/>
+              <!-- Ridges -->
+              <line x1="2" y1="15" x2="12" y2="15" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+              <line x1="2" y1="25" x2="12" y2="25" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+              <line x1="2" y1="35" x2="12" y2="35" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+              <line x1="2" y1="45" x2="12" y2="45" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+              <!-- Tip -->
+              <ellipse cx="7" cy="70" rx="7" ry="5" fill="#7c3aed"/>
+              <!-- Ring -->
+              <circle cx="7" cy="0" r="5" fill="none" stroke="url(#goldGrad)" stroke-width="2"/>
+            </g>
+
+            <!-- PERSONAL ALARM -->
+            <g id="svgAlarm" transform="translate(170, 220)">
+              <ellipse cx="22" cy="25" rx="22" ry="25" fill="#f9a8d4" filter="url(#softShadow)"/>
+              <ellipse cx="22" cy="25" rx="14" ry="16" fill="rgba(255,255,255,0.1)"/>
+              <!-- Speaker holes -->
+              <circle cx="16" cy="22" r="2" fill="rgba(0,0,0,0.2)"/>
+              <circle cx="22" cy="22" r="2" fill="rgba(0,0,0,0.2)"/>
+              <circle cx="28" cy="22" r="2" fill="rgba(0,0,0,0.2)"/>
+              <circle cx="19" cy="28" r="2" fill="rgba(0,0,0,0.2)"/>
+              <circle cx="25" cy="28" r="2" fill="rgba(0,0,0,0.2)"/>
+              <!-- Pull pin wire -->
+              <line x1="44" y1="25" x2="60" y2="10" stroke="url(#chromGrad)" stroke-width="1.5"/>
+              <circle cx="62" cy="9" r="4" fill="#e879a8"/>
+              <!-- String -->
+              <line x1="22" y1="0" x2="22" y2="-22" stroke="url(#chromGrad)" stroke-width="2"/>
+              <circle cx="22" cy="-24" r="4" fill="url(#goldGrad)"/>
+            </g>
+
+            <!-- LIP GLOSS HOLDER -->
+            <g id="svgLipGloss" transform="translate(100, 205)">
+              <!-- Holder shape (like a bone/peanut shape) -->
+              <path d="M10,0 Q22,-8 34,0 L34,50 Q22,58 10,50 Z" fill="#f9a8d4" filter="url(#softShadow)"/>
+              <path d="M12,5 Q22,-2 32,5 L32,45 Q22,52 12,45 Z" fill="rgba(255,255,255,0.15)"/>
+              <!-- Lip gloss tube inside -->
+              <rect x="16" y="10" width="8" height="30" rx="3" fill="rgba(255,255,255,0.5)"/>
+              <rect x="16" y="10" width="8" height="10" rx="3" fill="#e879a8"/>
+              <!-- String -->
+              <line x1="22" y1="0" x2="22" y2="-20" stroke="url(#chromGrad)" stroke-width="2"/>
+              <circle cx="22" cy="-22" r="4" fill="url(#goldGrad)"/>
+            </g>
+
+            <!-- RESIN LETTER CHARM -->
+            <g id="svgLetter" transform="translate(55, 235)">
+              <circle cx="18" cy="20" r="18" fill="#7ec8e3" filter="url(#softShadow)"/>
+              <circle cx="18" cy="20" r="18" fill="url(#glitterPat)" opacity="0.5"/>
+              <text id="letterText" x="18" y="26" font-size="18" text-anchor="middle" fill="white" font-family="Dancing Script, cursive" font-weight="bold">B</text>
+              <!-- Rhine border -->
+              <circle cx="18" cy="20" r="18" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+              <!-- String -->
+              <line x1="18" y1="2" x2="18" y2="-18" stroke="url(#chromGrad)" stroke-width="2"/>
+              <circle cx="18" cy="-20" r="4" fill="url(#goldGrad)"/>
+            </g>
+
+            <!-- SPARKLE EFFECTS -->
+            <g opacity="0.8">
+              <text x="85" y="115" font-size="12" fill="#fbbf24" filter="url(#glow)">✦</text>
+              <text x="198" y="105" font-size="8" fill="#f9a8d4" filter="url(#glow)">✦</text>
+              <text x="60" y="230" font-size="10" fill="#a78bfa" filter="url(#glow)">✦</text>
+              <text x="220" y="310" font-size="8" fill="#7ec8e3" filter="url(#glow)">✦</text>
+            </g>
+          </svg>
+        </div>
+        <div class="viewer-label">↺ Drag to rotate · Live preview</div>
+      </div>
+
+      <div class="price-display">
+        <div>
+          <div class="price-label">Your Custom Keychain</div>
+          <div style="font-size:0.75rem;color:var(--muted);margin-top:2px;" id="priceBreakdown">Base kit: $35.00</div>
+        </div>
+        <div class="price-total" id="priceTotal">$35.00</div>
+      </div>
+
+      <button class="builder-cta" onclick="addCustomToCart()" style="margin-top:16px;">
+        ✨ Add Custom Build to Cart
+      </button>
+    </div>
+
+    <!-- BUILDER FORM -->
+    <div class="builder-form">
+
+      <!-- STEP 1: Lanyard -->
+      <div class="build-step active" id="step1">
+        <div class="step-header">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Choose Your Lanyard / Strap</div>
+            <div class="step-sub">The style that holds it all together 🎀</div>
+          </div>
+        </div>
+        <div class="option-grid" id="lanyardOptions">
+          <div class="option-pill selected" onclick="selectOption(this,'lanyard','Solid Pink','#f9a8d4',0)" data-color="#f9a8d4"><span>🩷</span> Solid Pink</div>
+          <div class="option-pill" onclick="selectOption(this,'lanyard','Floral Print','#fbcfe8',0)" data-color="#fbcfe8"><span>🌸</span> Floral Print</div>
+          <div class="option-pill" onclick="selectOption(this,'lanyard','Lip Print','#ef4444',0)" data-color="#ef4444"><span>💋</span> Lip Print</div>
+          <div class="option-pill" onclick="selectOption(this,'lanyard','Off-White Logo','#e5e7eb',0)" data-color="#e5e7eb"><span>🤍</span> Off-White</div>
+          <div class="option-pill" onclick="selectOption(this,'lanyard','Camo','#4d7c0f',0)" data-color="#4d7c0f"><span>🫡</span> Camo</div>
+          <div class="option-pill" onclick="selectOption(this,'lanyard','Holographic','#a78bfa',0)" data-color="#a78bfa"><span>🌈</span> Holo</div>
+          <div class="option-pill" onclick="selectOption(this,'lanyard','Leopard Print','#d97706',0)" data-color="#d97706"><span>🐆</span> Leopard</div>
+          <div class="option-pill" onclick="selectOption(this,'lanyard','Solid Black','#1a1a1a',0)" data-color="#1a1a1a"><span>🖤</span> Black</div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Pom-Pom -->
+      <div class="build-step" id="step2">
+        <div class="step-header">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Pick Your Pom-Pom Color</div>
+            <div class="step-sub">Fluffy faux fur babe ✨</div>
+          </div>
+        </div>
+        <div class="swatch-grid" id="pomOptions">
+          <div class="color-swatch selected" style="background:#f9a8d4;" onclick="selectSwatch(this,'pom','Hot Pink','#f9a8d4',0)" title="Hot Pink"></div>
+          <div class="color-swatch" style="background:#fce7f3;" onclick="selectSwatch(this,'pom','Baby Pink','#fce7f3',0)" title="Baby Pink"></div>
+          <div class="color-swatch" style="background:#ef4444;" onclick="selectSwatch(this,'pom','Red','#ef4444',0)" title="Red"></div>
+          <div class="color-swatch" style="background:#fbbf24;" onclick="selectSwatch(this,'pom','Yellow','#fbbf24',0)" title="Yellow"></div>
+          <div class="color-swatch" style="background:#4ade80;" onclick="selectSwatch(this,'pom','Mint','#4ade80',0)" title="Mint"></div>
+          <div class="color-swatch" style="background:#16a34a;" onclick="selectSwatch(this,'pom','Forest Green','#16a34a',0)" title="Forest Green"></div>
+          <div class="color-swatch" style="background:#7ec8e3;" onclick="selectSwatch(this,'pom','Sky Blue','#7ec8e3',0)" title="Sky Blue"></div>
+          <div class="color-swatch" style="background:#a78bfa;" onclick="selectSwatch(this,'pom','Lavender','#a78bfa',0)" title="Lavender"></div>
+          <div class="color-swatch" style="background:#d1d5db;" onclick="selectSwatch(this,'pom','White','#f5f5f5',0)" title="White"></div>
+          <div class="color-swatch" style="background:#6b7280;" onclick="selectSwatch(this,'pom','Tan','#d4a373',0)" title="Tan"></div>
+          <div class="color-swatch" style="background:#1a1a1a;border:1px solid #444;" onclick="selectSwatch(this,'pom','Black','#1a1a1a',0)" title="Black"></div>
+          <div class="color-swatch" style="background:linear-gradient(135deg,#f9a8d4,#a78bfa,#7ec8e3);" onclick="selectSwatch(this,'pom','Rainbow','#a78bfa',0)" title="Rainbow"></div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Pepper Spray Color -->
+      <div class="build-step" id="step3">
+        <div class="step-header">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Pepper Spray Color</div>
+            <div class="step-sub">Real OC spray — pick your shade 🌶️</div>
+          </div>
+        </div>
+        <div class="swatch-grid" id="sprayOptions">
+          <div class="color-swatch selected" style="background:#f9a8d4;" onclick="selectSwatch(this,'spray','Hot Pink','#f9a8d4',0)" title="Hot Pink"></div>
+          <div class="color-swatch" style="background:#a78bfa;" onclick="selectSwatch(this,'spray','Purple','#a78bfa',0)" title="Purple"></div>
+          <div class="color-swatch" style="background:#ef4444;" onclick="selectSwatch(this,'spray','Red','#ef4444',0)" title="Red"></div>
+          <div class="color-swatch" style="background:#fbbf24;" onclick="selectSwatch(this,'spray','Yellow','#fbbf24',0)" title="Yellow"></div>
+          <div class="color-swatch" style="background:#3b82f6;" onclick="selectSwatch(this,'spray','Blue','#3b82f6',0)" title="Blue"></div>
+          <div class="color-swatch" style="background:#1a1a1a;border:1px solid #444;" onclick="selectSwatch(this,'spray','Black','#374151',0)" title="Black"></div>
+          <div class="color-swatch" style="background:#ec4899;" onclick="selectSwatch(this,'spray','Magenta','#ec4899',0)" title="Magenta"></div>
+          <div class="color-swatch" style="background:#f5f5f5;border:1px solid #555;" onclick="selectSwatch(this,'spray','Clear','#e5e7eb',0)" title="Clear"></div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Lip Gloss Holder Pattern -->
+      <div class="build-step" id="step4">
+        <div class="step-header">
+          <div class="step-num">4</div>
+          <div>
+            <div class="step-title">Lip Gloss Holder Pattern</div>
+            <div class="step-sub">Match your vibe 💄</div>
+          </div>
+        </div>
+        <div class="option-grid" id="holderOptions">
+          <div class="option-pill selected" onclick="selectOption(this,'holder','Solid Pink','#f9a8d4',3)"><span>🩷</span> Solid Pink</div>
+          <div class="option-pill" onclick="selectOption(this,'holder','Floral','#fbcfe8',3)"><span>🌸</span> Floral</div>
+          <div class="option-pill" onclick="selectOption(this,'holder','Lip Print','#ef4444',3)"><span>💋</span> Lips</div>
+          <div class="option-pill" onclick="selectOption(this,'holder','Camo','#4d7c0f',3)"><span>🫡</span> Camo</div>
+          <div class="option-pill" onclick="selectOption(this,'holder','Leopard','#d97706',3)"><span>🐆</span> Leopard</div>
+          <div class="option-pill" onclick="selectOption(this,'holder','Holo','#a78bfa',3)"><span>✨</span> Holo</div>
+        </div>
+      </div>
+
+      <!-- STEP 5: Resin Letter -->
+      <div class="build-step" id="step5">
+        <div class="step-header">
+          <div class="step-num">5</div>
+          <div>
+            <div class="step-title">Custom Resin Letter Charm</div>
+            <div class="step-sub">Your initial in sparkle ✨ (+$5.00)</div>
+          </div>
+        </div>
+        <input type="text" class="letter-input" id="letterInput" maxlength="3" placeholder="Enter up to 3 letters (e.g. K, MOM, BFF)" oninput="updateLetter(this.value)">
+        <div class="letter-preview" id="letterPreview"></div>
+        <div style="margin-top:16px;">
+          <div class="step-sub" style="margin-bottom:10px;">Resin Insert Color (glitter fill)</div>
+          <div class="swatch-grid" id="resinOptions">
+            <div class="glitter-swatch selected" style="background:linear-gradient(135deg,#7ec8e3,#a78bfa,#f9a8d4);" onclick="selectResin(this,'Holo Rainbow','#a78bfa',5)" title="Holo Rainbow"></div>
+            <div class="glitter-swatch" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);" onclick="selectResin(this,'Gold Glitter','#fbbf24',5)" title="Gold Glitter"></div>
+            <div class="glitter-swatch" style="background:#f9a8d4;" onclick="selectResin(this,'Pink Glitter','#f9a8d4',5)" title="Pink Glitter"></div>
+            <div class="glitter-swatch" style="background:#a78bfa;" onclick="selectResin(this,'Purple Glitter','#a78bfa',5)" title="Purple Glitter"></div>
+            <div class="glitter-swatch" style="background:#7ec8e3;" onclick="selectResin(this,'Blue Glitter','#7ec8e3',5)" title="Blue Glitter"></div>
+            <div class="glitter-swatch" style="background:linear-gradient(135deg,#ef4444,#f9a8d4);" onclick="selectResin(this,'Red/Pink','#ef4444',5)" title="Red/Pink"></div>
+            <div class="glitter-swatch" style="background:#4ade80;" onclick="selectResin(this,'Mint Glitter','#4ade80',5)" title="Mint Glitter"></div>
+            <div class="glitter-swatch" style="background:#f5f5f5;border:1px solid #333;" onclick="selectResin(this,'Silver Glitter','#d1d5db',5)" title="Silver"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6: Add-ons (includes) -->
+      <div class="build-step" id="step6">
+        <div class="step-header">
+          <div class="step-num">6</div>
+          <div>
+            <div class="step-title">Extra Add-Ons</div>
+            <div class="step-sub">Add a little extra protection ✨</div>
+          </div>
+        </div>
+        <div class="includes-grid">
+          <div class="include-item checked" onclick="toggleAddon(this,'Personal Alarm',4)">
+            <div class="include-check">✓</div>
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;">Personal Alarm</div>
+              <div style="font-size:0.7rem;color:var(--muted);">+$4.00</div>
+            </div>
+          </div>
+          <div class="include-item checked" onclick="toggleAddon(this,'Hand Sanitizer',2)">
+            <div class="include-check">✓</div>
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;">Hand Sanitizer</div>
+              <div style="font-size:0.7rem;color:var(--muted);">+$2.00</div>
+            </div>
+          </div>
+          <div class="include-item" onclick="toggleAddon(this,'Rhinestone Charm',3)">
+            <div class="include-check"></div>
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;">Rhinestone Charm</div>
+              <div style="font-size:0.7rem;color:var(--muted);">+$3.00</div>
+            </div>
+          </div>
+          <div class="include-item" onclick="toggleAddon(this,'Mini Scissors',2)">
+            <div class="include-check"></div>
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;">Mini Scissors</div>
+              <div style="font-size:0.7rem;color:var(--muted);">+$2.00</div>
+            </div>
+          </div>
+          <div class="include-item" onclick="toggleAddon(this,'LED Flashlight',3)">
+            <div class="include-check"></div>
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;">LED Flashlight</div>
+              <div style="font-size:0.7rem;color:var(--muted);">+$3.00</div>
+            </div>
+          </div>
+          <div class="include-item" onclick="toggleAddon(this,'Custom Gift Box',5)">
+            <div class="include-check"></div>
+            <div>
+              <div style="font-size:0.8rem;font-weight:700;">Gift Box</div>
+              <div style="font-size:0.7rem;color:var(--muted);">+$5.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Special instructions -->
+      <div class="build-step">
+        <div class="step-header">
+          <div class="step-num">7</div>
+          <div>
+            <div class="step-title">Special Requests / Notes</div>
+            <div class="step-sub">Tell us anything extra ✍️</div>
+          </div>
+        </div>
+        <textarea class="letter-input" rows="3" placeholder="e.g. 'Make it extra sparkly!' or 'Include a note that says Happy Birthday, Jess!'" style="resize:none;border-radius:12px;"></textarea>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header">
+    <div class="section-label">What the Beautiez Say</div>
+    <div class="section-title">Reviews 💖</div>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"OMG this is the most gorgeous keychain I've ever seen. And knowing I have protection on me at all times now? 10/10. I already ordered one for my bestie."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">J</div>
+        <div>
+          <div class="author-name">Jasmine T.</div>
+          <div class="author-title">Pink Princess Set · Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The custom builder is SO fun!! I spent like 20 mins picking everything out. The resin letter charm with my name is everything 😭 Will be ordering again."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">M</div>
+        <div>
+          <div class="author-name">Monique R.</div>
+          <div class="author-title">Custom Build · Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Got this as a graduation gift for my daughter and she CRIED. The presentation, the quality, the thought that went into it. Blessed Beautiez is the real deal."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">D</div>
+        <div>
+          <div class="author-name">Denise W.</div>
+          <div class="author-title">Floral Femme Set · Verified Buyer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-name">Blessed Beautiez</div>
+      <p class="footer-brand-desc">Handcrafted custom safety keychains for women who slay and stay safe. Each piece is made with love, glitter, and a whole lot of blessings. ✨</p>
+      <div class="social-links">
+        <a class="social-link" title="Instagram">📸</a>
+        <a class="social-link" title="TikTok">🎵</a>
+        <a class="social-link" title="Facebook">👤</a>
+        <a class="social-link" title="Pinterest">📌</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#">All Keychains</a></li>
+        <li><a href="#">Custom Builder</a></li>
+        <li><a href="#">Gift Sets</a></li>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Bestsellers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Safety Info</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Wholesale</a></li>
+        <li><a href="#">Ambassador Program</a></li>
+        <li><a href="#">Gifting / Bulk Orders</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copyright">© 2024 Blessed Beautiez. All rights reserved. Made with <span class="footer-heart">♥</span> & glitter.</div>
+    <div style="font-size:0.75rem;color:var(--muted);">Privacy Policy · Terms · Accessibility</div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// === STATE ===
+let cart = [];
+let basePrice = 35;
+let extraPrice = 6; // alarm + sanitizer default
+let resinPrice = 5;
+let totalPrice = basePrice + extraPrice + resinPrice;
+let isRotating = true;
+
+const build = {
+  lanyard: { name: 'Solid Pink', color: '#f9a8d4' },
+  pom: { name: 'Hot Pink', color: '#f9a8d4' },
+  spray: { name: 'Hot Pink', color: '#f9a8d4' },
+  holder: { name: 'Solid Pink', color: '#f9a8d4' },
+  letter: 'B',
+  resin: { name: 'Holo Rainbow', color: '#a78bfa' },
+  addons: { 'Personal Alarm': 4, 'Hand Sanitizer': 2 }
+};
+
+// === GLITTER PARTICLES ===
+function createGlitter() {
+  const overlay = document.getElementById('glitterOverlay');
+  const colors = ['#f9a8d4','#a78bfa','#7ec8e3','#fbbf24','#ffffff'];
+  for (let i = 0; i < 40; i++) {
+    const el = document.createElement('div');
+    el.className = 'glitter-particle';
+    el.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      --dur:${2+Math.random()*4}s;
+      --delay:${Math.random()*4}s;
+    `;
+    overlay.appendChild(el);
+  }
+}
+createGlitter();
+
+// === CURSOR ===
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+// === PRICE UPDATE ===
+function updatePrice() {
+  let extra = 0;
+  Object.values(build.addons).forEach(p => extra += p);
+  totalPrice = basePrice + extra + (build.letter ? resinPrice : 0);
+  document.getElementById('priceTotal').textContent = '$' + totalPrice.toFixed(2);
+  document.getElementById('priceBreakdown').textContent = 
+    `Base kit: $${basePrice} + Add-ons: $${extra} + Letter: $${build.letter ? resinPrice : 0}`;
+}
+
+// === OPTION SELECTORS ===
+function selectOption(el, type, name, color, price) {
+  el.closest('.option-grid').querySelectorAll('.option-pill').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  build[type] = { name, color };
+  updateSVG();
+  el.closest('.build-step').classList.add('active');
+}
+
+function selectSwatch(el, type, name, color, price) {
+  el.closest('.swatch-grid').querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  build[type] = { name, color };
+  updateSVG();
+}
+
+function selectResin(el, name, color, price) {
+  el.closest('.swatch-grid').querySelectorAll('.glitter-swatch').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  build.resin = { name, color };
+  updateSVG();
+}
+
+// === LETTER UPDATE ===
+function updateLetter(val) {
+  const preview = document.getElementById('letterPreview');
+  preview.innerHTML = '';
+  if (val.trim()) {
+    val.trim().split('').forEach(ch => {
+      const tag = document.createElement('div');
+      tag.className = 'letter-tag';
+      tag.textContent = ch.toUpperCase();
+      preview.appendChild(tag);
+    });
+    build.letter = val.trim().toUpperCase()[0];
+    document.getElementById('letterText').textContent = build.letter;
+    document.getElementById('letterText').style.fill = '#fff';
+  } else {
+    build.letter = '';
+    document.getElementById('letterText').textContent = '?';
+  }
+  updateSVG();
+  updatePrice();
+}
+
+// === SVG UPDATE ===
+function updateSVG() {
+  // Lanyard
+  const lanyardEl = document.querySelector('#svgLanyard rect');
+  if (lanyardEl) lanyardEl.setAttribute('fill', build.lanyard.color);
+
+  // Pom-pom
+  const pomEl = document.querySelector('#svgPomPom circle');
+  if (pomEl) pomEl.setAttribute('fill', build.pom.color);
+
+  // Pepper spray
+  const sprayEl = document.querySelector('#svgPepperSpray rect');
+  if (sprayEl) sprayEl.setAttribute('fill', build.spray.color);
+
+  // Resin letter fill
+  const letterCircle = document.querySelector('#svgLetter circle');
+  if (letterCircle) letterCircle.setAttribute('fill', build.resin.color);
+
+  // Lip gloss holder
+  const lipEl = document.querySelector('#svgLipGloss path');
+  if (lipEl) lipEl.setAttribute('fill', build.holder.color);
+
+  // Letter text
+  const lt = document.getElementById('letterText');
+  if (lt) lt.textContent = build.letter || '?';
+
+  updatePrice();
+}
+
+// === ADDONS ===
+function toggleAddon(el, name, price) {
+  el.classList.toggle('checked');
+  const check = el.querySelector('.include-check');
+  if (el.classList.contains('checked')) {
+    build.addons[name] = price;
+    check.textContent = '✓';
+  } else {
+    delete build.addons[name];
+    check.textContent = '';
+  }
+  updatePrice();
+}
+
+// === ROTATION ===
+function toggleRotation() {
+  const k = document.getElementById('keychain3d');
+  isRotating = !isRotating;
+  k.style.animationPlayState = isRotating ? 'running' : 'paused';
+  document.querySelector('.viewer-btn').textContent = isRotating ? '⏸' : '▶';
+}
+
+// === DRAG ROTATE ===
+let isDragging = false, lastX = 0, currentY = 0;
+const keychainEl = document.getElementById('keychain3d');
+
+keychainEl.addEventListener('mousedown', e => {
+  isDragging = true;
+  lastX = e.clientX;
+  keychainEl.style.animationPlayState = 'paused';
+});
+
+document.addEventListener('mousemove', e => {
+  if (!isDragging) return;
+  const dx = e.clientX - lastX;
+  currentY += dx;
+  lastX = e.clientX;
+  keychainEl.style.transform = `rotateY(${currentY}deg) rotateX(5deg)`;
+});
+
+document.addEventListener('mouseup', () => {
+  if (isDragging) {
+    isDragging = false;
+    if (isRotating) keychainEl.style.animationPlayState = 'running';
+  }
+});
+
+// Touch support
+keychainEl.addEventListener('touchstart', e => {
+  isDragging = true;
+  lastX = e.touches[0].clientX;
+  keychainEl.style.animationPlayState = 'paused';
+});
+
+keychainEl.addEventListener('touchmove', e => {
+  if (!isDragging) return;
+  const dx = e.touches[0].clientX - lastX;
+  currentY += dx;
+  lastX = e.touches[0].clientX;
+  keychainEl.style.transform = `rotateY(${currentY}deg) rotateX(5deg)`;
+  e.preventDefault();
+}, { passive: false });
+
+keychainEl.addEventListener('touchend', () => {
+  isDragging = false;
+  if (isRotating) keychainEl.style.animationPlayState = 'running';
+});
+
+// === CART ===
+function openCart() {
+  document.getElementById('cartSidebar').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('show');
+}
+
+function closeCart() {
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('show');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function quickAdd(name, price, priceNum, icon) {
+  cart.push({ name, price, priceNum, icon, custom: false });
+  updateCartUI();
+  showToast(`✨ ${name} added to cart!`);
+}
+
+function addCustomToCart() {
+  const addonsStr = Object.keys(build.addons).join(', ');
+  const name = `Custom: ${build.lanyard.name} Lanyard · ${build.pom.name} Pom`;
+  cart.push({
+    name,
+    price: '$' + totalPrice.toFixed(2),
+    priceNum: totalPrice,
+    icon: '✨',
+    custom: true,
+    desc: `Letter: ${build.letter} · Spray: ${build.spray.name} · Add-ons: ${addonsStr || 'None'}`
+  });
+  updateCartUI();
+  showToast('✨ Your custom keychain was added!');
+  openCart();
+}
+
+function updateCartUI() {
+  const count = cart.length;
+  document.getElementById('cartCount').textContent = count;
+
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+
+  if (count === 0) {
+    itemsEl.innerHTML = `<div class="cart-empty"><span class="cart-empty-icon">🛒</span><p>Your cart is empty!</p><p style="margin-top:8px;font-size:0.8rem;">Build your custom keychain to get started.</p></div>`;
+    footerEl.style.display = 'none';
+    return;
+  }
+
+  itemsEl.innerHTML = cart.map((item, i) => `
+    <div class="cart-item">
+      <div class="cart-item-icon">${item.icon}</div>
+      <div style="flex:1">
+        <div class="cart-item-name">${item.name}</div>
+        ${item.desc ? `<div class="cart-item-desc">${item.desc}</div>` : ''}
+        <div class="cart-item-price">${item.price}</div>
+      </div>
+      <button onclick="removeItem(${i})" style="background:none;border:none;color:#666;cursor:pointer;font-size:1rem;padding:4px;">✕</button>
+    </div>
+  `).join('');
+
+  const total = cart.reduce((s, i) => s + i.priceNum, 0);
+  document.getElementById('cartTotalAmt').textContent = '$' + total.toFixed(2);
+  footerEl.style.display = 'block';
+}
+
+function removeItem(i) {
+  cart.splice(i, 1);
+  updateCartUI();
+}
+
+// Init
+updatePrice();
+</script>
+</body>
+</html>
